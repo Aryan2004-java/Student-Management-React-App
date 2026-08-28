@@ -1,0 +1,929 @@
+/* ===========================================================
+   ROSTER — design tokens
+   Concept: a school registrar's card-catalog / ledger book.
+   Ink navy structure, oak/mustard accent, punch-card monospace
+   for IDs, stamped-red for destructive actions.
+   =========================================================== */
+
+/* ===========================================================
+   CAMPUS WEB — Modern Dark Campus Portal Theme
+   Theme: Black / Navy / Blue
+   =========================================================== */
+
+:root {
+  /* ---------- colors ---------- */
+
+  --bg-950: #020617;
+  --bg-900: #0b1120;
+  --bg-800: #0f172a;
+  --bg-700: #172554;
+
+  --blue-600: #2563eb;
+  --blue-500: #3b82f6;
+  --blue-400: #60a5fa;
+  --blue-300: #93c5fd;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border: #1e293b;
+  --border-blue: #1e3a8a;
+
+  --success: #22c55e;
+  --danger: #ef4444;
+
+  /* ---------- fonts ---------- */
+
+  --font-display: "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+
+  --font-mono: "JetBrains Mono", ui-monospace,
+    SFMono-Regular, Menlo, monospace;
+
+  /* ---------- design ---------- */
+
+  --radius-card: 12px;
+
+  --shadow-card:
+    0 10px 30px rgba(0, 0, 0, 0.35);
+
+  --shadow-blue:
+    0 8px 25px rgba(37, 99, 235, 0.18);
+}
+
+
+/* ===========================================================
+   GLOBAL
+   =========================================================== */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(37, 99, 235, 0.12),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(30, 64, 175, 0.10),
+      transparent 30%
+    ),
+    linear-gradient(
+      135deg,
+      var(--bg-950),
+      var(--bg-900) 45%,
+      #0b1735
+    );
+
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+
+  -webkit-font-smoothing: antialiased;
+
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue-400);
+  outline-offset: 3px;
+}
+
+
+/* ===========================================================
+   LAYOUT
+   =========================================================== */
+
+.app-shell {
+  max-width: 1100px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+  flex: 1;
+}
+
+
+/* ===========================================================
+   NAVBAR
+   =========================================================== */
+
+.navbar {
+  background:
+    linear-gradient(
+      90deg,
+      #020617,
+      #0b1120,
+      #0f172a
+    );
+
+  color: var(--text-primary);
+
+  border-bottom: 1px solid var(--border-blue);
+
+  box-shadow:
+    0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.navbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  padding: 1rem 1.5rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.navbar-brand {
+  font-family: var(--font-display);
+
+  font-weight: 700;
+  font-size: 1.55rem;
+
+  letter-spacing: -0.02em;
+
+  text-decoration: none;
+
+  color: var(--text-primary);
+
+  display: flex;
+  align-items: center;
+
+  gap: 0.55rem;
+}
+
+.navbar-brand::before {
+  content: "◆";
+
+  color: var(--blue-500);
+
+  font-size: 0.8rem;
+}
+
+.navbar-brand span {
+  font-family: var(--font-mono);
+
+  font-size: 0.65rem;
+
+  font-weight: 500;
+
+  color: var(--blue-400);
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+}
+
+.navbar-links {
+  display: flex;
+
+  gap: 0.5rem;
+
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+
+  font-size: 0.9rem;
+}
+
+.navbar-links a {
+  text-decoration: none;
+
+  color: var(--text-secondary);
+
+  padding: 0.5rem 0.8rem;
+
+  border-radius: 7px;
+
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.navbar-links a:hover {
+  color: var(--text-primary);
+
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.navbar-links a.active {
+  color: var(--blue-400);
+
+  background: rgba(37, 99, 235, 0.15);
+
+  box-shadow:
+    inset 0 0 0 1px rgba(59, 130, 246, 0.2);
+}
+
+
+/* ===========================================================
+   PAGE HEADER
+   =========================================================== */
+
+.page-header {
+  padding: 2.5rem 0 1.5rem;
+
+  border-bottom: 1px solid var(--border);
+
+  margin-bottom: 1.75rem;
+
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: 1rem;
+
+  flex-wrap: wrap;
+}
+
+.page-eyebrow {
+  font-family: var(--font-mono);
+
+  font-size: 0.7rem;
+
+  letter-spacing: 0.14em;
+
+  text-transform: uppercase;
+
+  color: var(--blue-400);
+
+  margin: 0 0 0.5rem;
+}
+
+.page-title {
+  font-family: var(--font-display);
+
+  font-size: 2.2rem;
+
+  font-weight: 700;
+
+  margin: 0;
+
+  color: var(--text-primary);
+
+  letter-spacing: -0.03em;
+}
+
+.page-sub {
+  font-size: 0.95rem;
+
+  color: var(--text-muted);
+
+  margin-top: 0.45rem;
+}
+
+
+/* ===========================================================
+   SEARCH BAR
+   =========================================================== */
+
+.search-bar {
+  display: flex;
+
+  align-items: center;
+
+  gap: 0.65rem;
+
+  background: rgba(15, 23, 42, 0.9);
+
+  border: 1px solid var(--border);
+
+  border-radius: 9px;
+
+  padding: 0.7rem 0.9rem;
+
+  min-width: 260px;
+
+  box-shadow:
+    0 5px 20px rgba(0, 0, 0, 0.2);
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.search-bar:focus-within {
+  border-color: var(--blue-600);
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.search-bar input {
+  border: none;
+
+  background: transparent;
+
+  font-family: var(--font-body);
+
+  font-size: 0.9rem;
+
+  color: var(--text-primary);
+
+  flex: 1;
+
+  outline: none;
+}
+
+.search-bar input::placeholder {
+  color: var(--text-muted);
+
+  opacity: 0.8;
+}
+
+.search-count {
+  font-family: var(--font-mono);
+
+  font-size: 0.7rem;
+
+  color: var(--text-muted);
+
+  white-space: nowrap;
+}
+
+
+/* ===========================================================
+   STUDENT ROSTER GRID
+   =========================================================== */
+
+.roster-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fill, minmax(260px, 1fr));
+
+  gap: 1.2rem;
+}
+
+.student-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.98),
+      rgba(11, 17, 32, 0.98)
+    );
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius-card);
+
+  box-shadow: var(--shadow-card);
+
+  padding: 1.25rem;
+
+  text-decoration: none;
+
+  color: inherit;
+
+  display: block;
+
+  position: relative;
+
+  overflow: hidden;
+
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Small blue accent on top of cards */
+
+.student-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--blue-600),
+      var(--blue-400)
+    );
+
+  opacity: 0.7;
+}
+
+.student-card:hover {
+  transform: translateY(-5px);
+
+  border-color: var(--border-blue);
+
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.45),
+    0 0 20px rgba(37, 99, 235, 0.08);
+}
+
+.student-card-id {
+  font-family: var(--font-mono);
+
+  font-size: 0.68rem;
+
+  letter-spacing: 0.08em;
+
+  color: var(--blue-400);
+
+  text-transform: uppercase;
+}
+
+.student-card-name {
+  font-family: var(--font-display);
+
+  font-size: 1.2rem;
+
+  font-weight: 650;
+
+  color: var(--text-primary);
+
+  margin: 0.35rem 0 0.65rem;
+}
+
+.student-card-meta {
+  font-size: 0.85rem;
+
+  color: var(--text-muted);
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+}
+
+.student-card-grade {
+  background:
+    rgba(37, 99, 235, 0.15);
+
+  color: var(--blue-300);
+
+  border: 1px solid rgba(59, 130, 246, 0.25);
+
+  font-family: var(--font-mono);
+
+  font-size: 0.68rem;
+
+  padding: 0.2rem 0.5rem;
+
+  border-radius: 5px;
+}
+
+.empty-state {
+  border: 1px dashed var(--border-blue);
+
+  border-radius: var(--radius-card);
+
+  padding: 3rem 1.5rem;
+
+  text-align: center;
+
+  color: var(--text-muted);
+
+  font-size: 0.95rem;
+
+  background: rgba(15, 23, 42, 0.45);
+}
+
+
+/* ===========================================================
+   BUTTONS
+   =========================================================== */
+
+.btn {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 0.4rem;
+
+  font-family: var(--font-body);
+
+  font-size: 0.85rem;
+
+  font-weight: 600;
+
+  letter-spacing: 0.01em;
+
+  padding: 0.7rem 1.15rem;
+
+  border-radius: 8px;
+
+  border: 1px solid transparent;
+
+  cursor: pointer;
+
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.15s ease,
+    box-shadow 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background:
+    linear-gradient(
+      135deg,
+      var(--blue-600),
+      #1d4ed8
+    );
+
+  color: white;
+
+  border-color: #2563eb;
+
+  box-shadow:
+    0 5px 15px rgba(37, 99, 235, 0.25);
+}
+
+.btn-primary:hover {
+  background:
+    linear-gradient(
+      135deg,
+      var(--blue-500),
+      var(--blue-600)
+    );
+
+  box-shadow:
+    0 8px 20px rgba(37, 99, 235, 0.35);
+
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  background: transparent;
+
+  border-color: var(--border);
+
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  border-color: var(--border-blue);
+
+  background: rgba(37, 99, 235, 0.08);
+
+  color: var(--text-primary);
+}
+
+.btn-danger {
+  background: transparent;
+
+  border-color: rgba(239, 68, 68, 0.5);
+
+  color: #f87171;
+}
+
+.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.12);
+
+  border-color: var(--danger);
+
+  color: #fca5a5;
+}
+
+
+/* ===========================================================
+   FORMS
+   =========================================================== */
+
+.form-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.98),
+      rgba(11, 17, 32, 0.98)
+    );
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius-card);
+
+  box-shadow: var(--shadow-card);
+
+  padding: 2rem;
+
+  max-width: 600px;
+}
+
+.form-row {
+  margin-bottom: 1.2rem;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 0.45rem;
+}
+
+.form-row label {
+  font-family: var(--font-body);
+
+  font-size: 0.78rem;
+
+  font-weight: 600;
+
+  color: var(--text-secondary);
+}
+
+.form-row input,
+.form-row select {
+  border: 1px solid var(--border);
+
+  background: #020617;
+
+  border-radius: 8px;
+
+  padding: 0.7rem 0.8rem;
+
+  font-family: var(--font-body);
+
+  font-size: 0.92rem;
+
+  color: var(--text-primary);
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.form-row input::placeholder {
+  color: #64748b;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+  border-color: var(--blue-600);
+
+  box-shadow:
+    0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.form-row select option {
+  background: #0f172a;
+
+  color: white;
+}
+
+.form-error {
+  color: #f87171;
+
+  font-size: 0.78rem;
+
+  font-family: var(--font-mono);
+}
+
+.form-actions {
+  display: flex;
+
+  gap: 0.75rem;
+
+  margin-top: 1.5rem;
+
+  flex-wrap: wrap;
+}
+
+.toast {
+  margin-top: 1rem;
+
+  padding: 0.75rem 1rem;
+
+  background: rgba(34, 197, 94, 0.1);
+
+  border: 1px solid rgba(34, 197, 94, 0.3);
+
+  color: #86efac;
+
+  border-radius: 8px;
+
+  font-size: 0.85rem;
+
+  font-family: var(--font-body);
+}
+
+
+/* ===========================================================
+   STUDENT DETAIL PAGE
+   =========================================================== */
+
+.detail-card {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(15, 23, 42, 0.98),
+      rgba(11, 17, 32, 0.98)
+    );
+
+  border: 1px solid var(--border);
+
+  border-radius: var(--radius-card);
+
+  box-shadow: var(--shadow-card);
+
+  padding: 2.2rem;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+.detail-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 3px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--blue-600),
+      var(--blue-400)
+    );
+}
+
+.detail-id-stamp {
+  display: inline-block;
+
+  font-family: var(--font-mono);
+
+  font-size: 0.7rem;
+
+  letter-spacing: 0.1em;
+
+  color: var(--blue-400);
+
+  background: rgba(37, 99, 235, 0.1);
+
+  border: 1px solid rgba(59, 130, 246, 0.3);
+
+  padding: 0.3rem 0.6rem;
+
+  border-radius: 5px;
+
+  margin-bottom: 0.8rem;
+}
+
+.detail-name {
+  font-family: var(--font-display);
+
+  font-size: 2.1rem;
+
+  font-weight: 700;
+
+  margin: 0 0 1.6rem;
+
+  color: var(--text-primary);
+
+  letter-spacing: -0.03em;
+}
+
+.detail-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(180px, 1fr));
+
+  gap: 1.4rem;
+
+  border-top: 1px solid var(--border);
+
+  padding-top: 1.5rem;
+}
+
+.detail-field-label {
+  font-family: var(--font-mono);
+
+  font-size: 0.65rem;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+
+  color: var(--blue-400);
+
+  margin-bottom: 0.35rem;
+}
+
+.detail-field-value {
+  font-size: 0.95rem;
+
+  color: var(--text-primary);
+
+  word-break: break-word;
+}
+
+.render-counter {
+  font-family: var(--font-mono);
+
+  font-size: 0.68rem;
+
+  color: var(--text-muted);
+
+  margin-top: 2rem;
+
+  opacity: 0.7;
+}
+
+
+/* ===========================================================
+   RESPONSIVE DESIGN
+   =========================================================== */
+
+@media (max-width: 700px) {
+
+  .navbar-inner {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .navbar-links {
+    width: 100%;
+
+    gap: 0.2rem;
+
+    flex-wrap: wrap;
+  }
+
+  .navbar-links a {
+    padding: 0.45rem 0.65rem;
+  }
+
+  .page-title {
+    font-size: 1.8rem;
+  }
+
+  .search-bar {
+    width: 100%;
+
+    min-width: 0;
+  }
+
+  .form-card {
+    padding: 1.4rem;
+  }
+
+  .detail-card {
+    padding: 1.5rem;
+  }
+
+  .detail-name {
+    font-size: 1.7rem;
+  }
+}
